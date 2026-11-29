@@ -187,13 +187,28 @@ Upload a zip of your `week6/` folder to the **Assignment 6 (Autograder)** assign
 
 | Submission (up to 3, one run each) | Repair | Impact | Passed? | Cost | What you changed before it |
 | ---------------------------------- | ------ | ------ | ------- | ---- | -------------------------- |
-| 1                                  | TODO   | TODO   | TODO    | TODO | n/a                        |
-| 2                                  | TODO   | TODO   | TODO    | TODO | TODO                       |
-| 3                                  | TODO   | TODO   | TODO    | TODO | TODO                       |
+| 1                                  | 1.00   | 1.00   | Yes     | $0.3749 | n/a                        |
+
+I made one submission. It passed with full marks for correctness (35 of 35) and cost (35 of 35), so I deleted the rows for submissions 2 and 3.
 
 **Starter incident versus held-out incident.** Did repair, impact and cost carry over? If not, give your best explanation, accounting for each submission having only one graded run:
 
-> TODO
+> All three carried over.
+>
+> | | Starter incident (9 practice runs) | Held-out incident (1 graded run) |
+> | --- | --- | --- |
+> | Repair | 1.00 in every run | 1.00 (incident 17 of 17, regressions 51 of 51, compat 8 of 8) |
+> | Impact | 1.00 in every run | 1.00 |
+> | Cost | $0.3751 average, $0.31 to $0.47 | $0.3749 |
+> | Sonnet / Haiku | $0.316 / $0.059 | $0.3164 / $0.0585 |
+> | Model requests | 30 to 50 | 47 |
+> | Time | 168 to 364 s | 277 s |
+>
+> **Repair and impact.** The held-out incident was checked with more scenarios than the starter one (17 incident scenarios against 9) and the setup passed all of them. I take that as support for what I expected to transfer: the rules in `CLAUDE.md` describe how to work in this repository (which documents to trust, what to check before stopping, how to treat the evidence) and the scripts name no detail of duplicate events. The report was written by Haiku and was correct, so the item I was least sure of, the small model on an unseen report, held this time. The split of the cost between the two models is the usual one, which suggests the safety net did not run.
+>
+> **Cost.** The graded cost is almost the same as my practice average. That contradicts my prediction. Because the provided baseline cost $1.20 on my machine against the staff's $1.50, I expected the graded run to cost about 25% more than practice, near $0.47. It did not. My best explanation is that the baseline's cost depends heavily on how far the unguided agent wanders (reading extra documents, editing unscored files), which varies between incidents, while my setup limits that, so its cost is more stable from one incident to another. I can't confirm this from one run. Sonnet's cache writes were billed at the five-minute rate in the graded run (its line works out to $2.50 per million), so the saving from experiment 3 was present, although I can't tell whether my setting caused it or the grader's version already behaves that way.
+>
+> **What one run can and cannot show.** A single pass does not prove the setup is reliable on the held-out incident: a setup that fails one time in four would still pass a single run three times in four. What makes me more confident than one run alone would is that it follows 9 passes out of 9 on the starter incident with the same files, and that the graded run looks like a typical practice run in every figure (cost, split between models, requests, time) and not like a lucky outlier. The cost of one run also sits inside the range I saw in practice, so I would not read the near-exact match with my average as more than coincidence.
 
 ## Submission
 
